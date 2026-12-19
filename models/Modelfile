@@ -1,12 +1,12 @@
-# 1. Khai báo mô hình nền (Chuyển sang gemma3:1b)
-FROM gemma3:1b
+# Model nền dùng để tạo chatbot HaUI.
+FROM qwen2.5:1.5b
 
-# 2. Cài đặt các tham số vận hành (Parameters)
+# Giảm độ ngẫu nhiên và đặt giới hạn ngữ cảnh.
 PARAMETER temperature 0.2
 PARAMETER top_p 0.9
 PARAMETER num_ctx 4096
 
-# 3. Thiết lập vai trò & quy tắc cố định (System Prompt)
+# Đặt vai trò và quy tắc trả lời mặc định.
 SYSTEM """
 Bạn là Trợ lý AI tư vấn tuyển sinh và hỗ trợ học tập của Trường Đại học Công nghiệp Hà Nội (HaUI).
 

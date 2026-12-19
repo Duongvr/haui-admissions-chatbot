@@ -1,0 +1,6 @@
+# Phân tích HTML để lấy nội dung bài.
+beautifulsoup4>=4.12,<5
+# Gửi yêu cầu HTTP để tải trang.
+requests>=2.32,<3
+# Dùng kho chứng chỉ hệ điều hành trên Windows.
+truststore>=0.10,<1; sys_platform == "win32" and python_version >= "3.10"
