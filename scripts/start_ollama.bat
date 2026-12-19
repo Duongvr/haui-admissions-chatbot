@@ -40,7 +40,7 @@ if !errorlevel! equ 0 (
     REM Khởi động Ollama
     start "Ollama Server" ollama serve
     
-    REM Đợi Ollama khởi động
+    REM Kiểm tra API mỗi giây, tối đa 30 lần.
     echo Waiting for Ollama to start...
     for /L %%i in (1,1,30) do (
         timeout /t 1 /nobreak >nul
@@ -65,7 +65,7 @@ echo Setting up models...
 echo ============================================
 echo.
 
-REM Tải models (tuỳ chọn)
+REM Danh sách model hội thoại và model tạo vector. Chỉ tải model còn thiếu.
 set MODELS=qwen2.5:1.5b nomic-embed-text
 
 for %%M in (%MODELS%) do (
@@ -95,7 +95,7 @@ echo.
 echo Press any key to continue monitoring...
 pause
 
-REM Hiển thị monitoring
+REM Làm mới danh sách model mỗi 5 giây.
 :monitor
 echo.
 echo [Monitoring Ollama]
